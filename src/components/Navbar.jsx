@@ -1,25 +1,98 @@
+
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import logo from "../assets/logo.png";
 
-const links = [{ name: "Home", path: "/" }, { name: "About", path: "/about" }, { name: "Our Process", path: "/project-flow" }, { name: "Contact", path: "/contact" }];
+const links = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "Projects", path: "/projects" },
+  { name: "Our Process", path: "/project-flow" },
+  { name: "Contact", path: "/contact" },
+];
 
 export default function Navbar() {
   const location = useLocation();
   const [open, setOpen] = useState(false);
-  return <header className="navbar">
-    <div className="container nav-inner">
-      <Link to="/" className="brand" onClick={() => setOpen(false)}>
-        <img src={logo} alt="Vertex 360 logo" />
-        <span><span className="brand-name">VERTEX 360</span><span className="brand-sub">Architectural Visualization</span></span>
-      </Link>
-      <nav className="nav-links" aria-label="Main navigation">
-        {links.map(link => <Link key={link.path} to={link.path} className={`nav-link ${location.pathname === link.path ? "active" : ""}`}>{link.name}</Link>)}
-      </nav>
-      <Link to="/contact" className="nav-cta">START A PROJECT <ArrowUpRight size={14} /></Link>
-      <button className="menu-toggle" aria-label="Toggle navigation" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
-    </div>
-    {open && <nav className="mobile-nav">{links.map(link => <Link key={link.path} to={link.path} onClick={() => setOpen(false)}>{link.name}</Link>)}</nav>}
-  </header>;
+
+  const isActive = (path) => {
+    if (path === "/") return location.pathname === "/";
+    return location.pathname === path ||
+      location.pathname.startsWith(`${path}/`);
+  };
+
+  return (
+    <header className="navbar">
+      <div className="container nav-inner">
+
+        <Link
+          to="/"
+          className="brand"
+          onClick={() => setOpen(false)}
+        >
+          <img src={logo} alt="Vertex 360 logo" />
+          <span>
+            <span className="brand-name">VERTEX 360</span>
+            <span className="brand-sub">
+              Architectural Visualization
+            </span>
+          </span>
+        </Link>
+
+        <nav className="nav-links" aria-label="Main navigation">
+          {links.map((link) => (
+            <Link
+              key={link.path}
+              to={link.path}
+              className={`nav-link ${
+                isActive(link.path) ? "active" : ""
+              }`}
+            >
+              {link.name}
+            </Link>
+          ))}
+        </nav>
+
+        <Link to="/contact" className="nav-cta">
+          START A PROJECT
+          <ArrowUpRight size={14} />
+        </Link>
+
+        <button
+          className="menu-toggle"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
+
+      </div>
+
+      {open && (
+        <nav className="mobile-nav" aria-label="Mobile navigation">
+          {links.map((link) => (
+            <Link
+              key={link.path}
+              to={link.path}
+              className={isActive(link.path) ? "active" : ""}
+              onClick={() => setOpen(false)}
+            >
+              {link.name}
+            </Link>
+          ))}
+
+          <Link
+            to="/contact"
+            className="mobile-nav-cta"
+            onClick={() => setOpen(false)}
+          >
+            START A PROJECT
+            <ArrowUpRight size={15} />
+          </Link>
+        </nav>
+      )}
+    </header>
+  );
 }
