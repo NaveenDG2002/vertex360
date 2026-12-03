@@ -1,0 +1,43 @@
+/* Shared Vertex 360 service page styles */
+.v360-service-page { min-height:100vh; background:#101110; color:#f5f3ed; }
+.v360-service-hero { position:relative; padding:105px 0 85px; overflow:hidden; background:#090a09; border-bottom:1px solid rgba(255,255,255,.08); }
+.v360-service-hero:before { content:""; position:absolute; inset:0; background:radial-gradient(circle at 80% 20%,rgba(217,183,95,.15),transparent 35%),linear-gradient(90deg,rgba(0,0,0,.4),transparent); pointer-events:none; }
+.v360-service-hero-inner { position:relative; z-index:1; }
+.v360-service-kicker { color:#d9b75f; font-size:10px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; }
+.v360-service-hero h1 { max-width:850px; margin:18px 0; color:#f6f3eb; font-size:clamp(42px,6vw,76px); line-height:1.04; letter-spacing:-2.5px; }
+.v360-service-hero h1 span { color:#d9b75f; }
+.v360-service-hero p { max-width:680px; margin:0; color:#b9b7ad; font-size:15px; line-height:1.9; }
+.v360-service-body { padding:75px 0 95px; }
+.v360-service-section-head { display:flex; justify-content:space-between; align-items:flex-end; gap:30px; margin-bottom:30px; }
+.v360-service-section-head h2 { margin:10px 0 0; color:#f5f3ed; font-size:clamp(28px,4vw,42px); line-height:1.15; }
+.v360-service-section-head p { max-width:420px; margin:0; color:#aaa99f; font-size:13px; line-height:1.8; }
+.v360-service-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.v360-service-card { min-height:220px; padding:26px; background:#181a18; border:1px solid rgba(255,255,255,.08); transition:transform .3s ease,border-color .3s ease; }
+.v360-service-card:hover { transform:translateY(-4px); border-color:rgba(217,183,95,.55); }
+.v360-service-card-number { color:#d9b75f; font-size:10px; letter-spacing:1.5px; }
+.v360-service-card h3 { margin:30px 0 10px; color:#f5f3ed; font-size:21px; line-height:1.25; }
+.v360-service-card p { margin:0; color:#aaa99f; font-size:13px; line-height:1.8; }
+.v360-software-section { margin-top:75px; padding:40px; background:#171917; border:1px solid rgba(255,255,255,.08); }
+.v360-software-section h2 { margin:10px 0; color:#f5f3ed; font-size:clamp(26px,3vw,36px); }
+.v360-software-section>p { max-width:650px; color:#aaa99f; font-size:13px; line-height:1.8; }
+.v360-software-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; margin-top:28px; }
+.v360-software-card { min-height:120px; display:flex; align-items:center; gap:16px; padding:20px; background:#101210; border:1px solid rgba(255,255,255,.08); }
+.v360-software-mark { width:54px; height:54px; flex:0 0 54px; display:grid; place-items:center; background:#d9b75f; color:#111; font-size:18px; font-weight:800; letter-spacing:-1px; }
+.v360-software-card strong { display:block; color:#f5f3ed; font-size:15px; }
+.v360-software-card span { display:block; margin-top:5px; color:#aaa99f; font-size:11px; line-height:1.5; }
+.v360-model-group { margin-top:42px; }
+.v360-model-group h3 { margin:0 0 18px; color:#d9b75f; font-size:17px; }
+.v360-model-subgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.v360-model-subcard { padding:26px; background:#181a18; border:1px solid rgba(255,255,255,.08); }
+.v360-model-subcard h4 { margin:0 0 10px; color:#f5f3ed; font-size:20px; }
+.v360-model-subcard p { margin:0; color:#aaa99f; font-size:13px; line-height:1.8; }
+.v360-model-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:17px; }
+.v360-model-tags span { padding:7px 10px; border:1px solid rgba(217,183,95,.35); color:#d9b75f; font-size:10px; }
+.v360-service-contact { margin-top:75px; padding:35px; display:flex; align-items:center; justify-content:space-between; gap:25px; background:#d9b75f; color:#111; }
+.v360-service-contact h2 { margin:0 0 8px; font-size:27px; }
+.v360-service-contact p { margin:0; color:rgba(0,0,0,.72); font-size:13px; line-height:1.7; }
+.v360-service-contact a { display:inline-flex; align-items:center; gap:10px; padding:15px 20px; flex-shrink:0; background:#111; color:#e4c46f; text-decoration:none; font-size:10px; font-weight:700; letter-spacing:1px; }
+@media(max-width:850px) { .v360-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v360-software-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v360-service-section-head{display:block}.v360-service-section-head p{margin-top:14px} }
+@media(max-width:600px) { .v360-service-hero{padding:75px 0 60px}.v360-service-body{padding:55px 0 70px}.v360-service-grid,.v360-software-grid,.v360-model-subgrid{grid-template-columns:1fr}.v360-software-section{padding:25px 20px}.v360-service-contact{align-items:flex-start;flex-direction:column;padding:27px 22px}.v360-service-contact h2{font-size:23px} }
+
+.v360-software-mark img { width: 34px; height: 34px; object-fit: contain; }

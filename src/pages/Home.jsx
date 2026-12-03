@@ -1,38 +1,432 @@
+
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
+
 import clients from "../data/clients";
 
-const projects = [
- {title:"Contemporary Residence",category:"3D Visualisation",description:"Exterior visualisation exploring form, material and light.",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"},
- {title:"Modern Living Spaces",category:"Interior Visualisation",description:"A considered interior concept brought to life through detailed imagery.",image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"},
- {title:"Architectural Detail",category:"Design Development",description:"Materiality and architectural detail presented with clarity.",image:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85"},
- {title:"Residential Architecture",category:"3D Modelling",description:"A complete visual story to support design reviews and presentations.",image:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85"}
+// Hero image
+import heroImage from "../assets/vertex-hero.png";
+
+// Service category images
+import presentationImage from "../assets/services/architectural-presentation.jpg";
+import renderingImage from "../assets/services/renderings.jpg";
+import modelsImage from "../assets/services/models.jpg";
+import interiorImage from "../assets/services/interior-design.jpg";
+
+// Styles
+import "./Home.css";
+
+
+// ========================================
+// SERVICE CATEGORIES
+// ========================================
+
+const categories = [
+  {
+    number: "01",
+    title: "Architectural Presentation",
+    tag: "DESIGN COMMUNICATION",
+
+    description:
+      "Communicate design intent with polished presentation panels, material studies, colour explorations, mood boards, banners and 2D artwork.",
+
+    image: presentationImage,
+
+    path: "/architectural-presentation",
+  },
+
+  {
+    number: "02",
+    title: "Renderings",
+    tag: "3D VISUALISATION",
+
+    description:
+      "Bring proposed spaces to life through detailed 3D still images and immersive walkthrough experiences.",
+
+    image: renderingImage,
+
+    path: "/rendering",
+  },
+
+  {
+    number: "03",
+    title: "Models",
+    tag: "PHYSICAL MODEL MAKING",
+
+    description:
+      "Explore physical scale models, from 3D-printed and handmade models to detailed interior and exterior representations.",
+
+    image: modelsImage,
+
+    path: "/models",
+  },
+
+  {
+    number: "04",
+    title: "Interior Design",
+    tag: "INTERIOR SPACES",
+
+    description:
+      "Plan thoughtful interiors with considered space planning, furniture selection and customised furniture concepts.",
+
+    image: interiorImage,
+
+    path: "/interior-design",
+  },
 ];
-const services = [
- ["01","3D Modelling","Accurate exterior and interior 3D visualisations that help clients understand a design before construction begins."],
- ["02","Plan Drawings","Clear, detailed architectural floor plans and layouts prepared to support project planning and communication."],
- ["03","Physical Scale Models","Carefully crafted physical models for presentations, client approvals and investor discussions."]
-];
-const reveal={initial:{opacity:0,y:24},whileInView:{opacity:1,y:0},viewport:{once:true,amount:.15},transition:{duration:.65}};
-export default function Home(){
- return <main>
-  <section className="hero-home"><div className="container"><motion.div className="hero-content" initial={{opacity:0,y:28}} animate={{opacity:1,y:0}} transition={{duration:.8}}>
-   <div className="hero-kicker">Architectural visualisation · Sri Lanka</div>
-   <h1>See the vision.<br/><span>Shape the future.</span></h1>
-   <p className="hero-lead">We transform architectural concepts into precise 3D visualisations, detailed plan drawings and physical scale models — helping construction teams communicate ideas with confidence.</p>
-   <div className="hero-actions"><Link to="/contact" className="btn-primary">START A CONVERSATION <ArrowUpRight size={16}/></Link><Link to="/project-flow" className="btn-outline">EXPLORE OUR PROCESS <ArrowRight size={15}/></Link></div>
-   <div className="hero-footnote"><div><strong>360°</strong>Visual thinking</div><div><strong>03</strong>Core services</div><div><strong>01</strong>Clear standard of craft</div></div>
-  </motion.div></div></section>
-  <section className="trust-strip"><div className="container trust-inner"><div className="trust-label">A partner in bringing ideas to life</div>{clients.map(c=><div className="client-logo" key={c.name}><img src={c.logo} alt={c.name}/></div>)}</div></section>
-  <section className="section-pad"><div className="container">
-   <motion.div className="section-heading" {...reveal}><div><span className="eyebrow">Selected work</span><h2>Ideas made visible.<br/>Details made meaningful.</h2></div><p>A glimpse into architectural visualisation, drawings and physical models created to help communicate a design with clarity.</p></motion.div>
-   <div className="project-grid">{projects.map((p,i)=><motion.article className="project-item" key={p.title} {...reveal} transition={{duration:.65,delay:i*.08}}><img className="project-image" src={p.image} alt={p.title}/><div className="project-meta"><small>{p.category}</small><h3>{p.title}</h3><p>{p.description}</p></div></motion.article>)}</div>
-  </div></section>
-  <section className="section-pad" style={{background:"#151716"}}><div className="container">
-   <motion.div className="section-heading" {...reveal}><div><span className="eyebrow">What we do</span><h2>From technical detail<br/>to tangible vision.</h2></div><p>Three complementary services. One consistent focus on precision, presentation and thoughtful collaboration.</p></motion.div>
-   <div className="services-grid">{services.map(([n,t,d],i)=><motion.div className="service-item" key={n} {...reveal} transition={{duration:.6,delay:i*.1}}><span className="service-num">{n} / SERVICE</span><h3>{t}</h3><p>{d}</p></motion.div>)}</div>
-  </div></section>
-  <section className="cta-band"><div className="container cta-inner"><div><h2>Have a project taking shape?</h2><p>Share your brief with us. Let’s explore how we can help turn your ideas into clear, buildable visuals.</p></div><Link to="/contact" className="btn-dark">LET'S TALK <ArrowUpRight size={15} style={{display:"inline",verticalAlign:"middle"}}/></Link></div></section>
- </main>;
+
+
+// ========================================
+// SCROLL ANIMATION
+// ========================================
+
+const reveal = {
+  initial: {
+    opacity: 0,
+    y: 24,
+  },
+
+  whileInView: {
+    opacity: 1,
+    y: 0,
+  },
+
+  viewport: {
+    once: true,
+    amount: 0.12,
+  },
+
+  transition: {
+    duration: 0.6,
+  },
+};
+
+
+// ========================================
+// HOME COMPONENT
+// ========================================
+
+export default function Home() {
+  return (
+    <main className="v360-home">
+
+
+      {/* ==================================
+          HERO SECTION
+      ================================== */}
+
+      <section className="hero-home">
+
+        <img
+          src={heroImage}
+          alt="Vertex 360 architectural visualisation and model making"
+          className="hero-bg-image"
+        />
+
+        <div className="hero-overlay" />
+
+        <div className="container hero-container">
+
+          <motion.div
+            className="hero-content"
+
+            initial={{
+              opacity: 0,
+              y: 30,
+            }}
+
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+
+            transition={{
+              duration: 0.9,
+            }}
+          >
+
+            <span className="hero-kicker">
+              ARCHITECTURE · VISUALIZATION · MODEL MAKING
+            </span>
+
+
+            <h1>
+              From Concept
+              <br />
+              <span>To Reality.</span>
+            </h1>
+
+
+            <p className="hero-lead">
+              We turn architectural ideas into clear, compelling
+              presentations, photorealistic renderings, physical
+              scale models and thoughtfully designed interiors.
+            </p>
+
+
+            <div className="hero-actions">
+
+              <Link
+                to="/contact"
+                className="btn-primary"
+              >
+                START A PROJECT
+                <ArrowUpRight size={16} />
+              </Link>
+
+
+              <Link
+                to="/project-flow"
+                className="btn-outline"
+              >
+                EXPLORE OUR PROCESS
+                <ArrowRight size={15} />
+              </Link>
+
+            </div>
+
+
+            {/* HERO SERVICE HIGHLIGHTS */}
+
+            <div className="hero-services">
+
+              <div>
+                <strong>04</strong>
+                <span>Service categories</span>
+              </div>
+
+              <div>
+                <strong>360°</strong>
+                <span>Visual thinking</span>
+              </div>
+
+              <div>
+                <strong>01</strong>
+                <span>Standard of craft</span>
+              </div>
+
+            </div>
+
+          </motion.div>
+
+        </div>
+
+
+        {/* HERO BOTTOM LABEL */}
+
+        <div className="hero-bottom-label">
+
+          <span>VERTEX 360</span>
+
+          <span>
+            ARCHITECTURAL VISUALIZATION · SRI LANKA
+          </span>
+
+        </div>
+
+      </section>
+
+
+
+      {/* ==================================
+          CLIENT TRUST STRIP
+      ================================== */}
+
+      
+
+
+
+      {/* ==================================
+          FOUR MAIN SERVICE CATEGORIES
+      ================================== */}
+
+      <section
+        className="section-pad v360-categories"
+        id="our-services"
+      >
+
+        <div className="container">
+
+
+          {/* SECTION HEADING */}
+
+          <motion.div
+            className="section-heading"
+            {...reveal}
+          >
+
+            <div>
+
+              <span className="eyebrow">
+                WHAT WE DO
+              </span>
+
+              <h2>
+                One vision.
+                <br />
+                Four specialist services.
+              </h2>
+
+            </div>
+
+
+            <p>
+              From the first design presentation to the final
+              physical model, we create visual tools that help
+              ideas become easier to understand, review and
+              experience.
+            </p>
+
+          </motion.div>
+
+
+
+          {/* SERVICE CATEGORY GRID */}
+
+          <div className="v360-category-grid">
+
+            {categories.map((category, index) => (
+
+              <motion.article
+                className="v360-category-card"
+                key={category.path}
+
+                {...reveal}
+
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.08,
+                }}
+              >
+
+                <Link
+                  to={category.path}
+                  className="v360-category-link"
+
+                  aria-label={`Explore ${category.title}`}
+                >
+
+
+                  {/* CATEGORY IMAGE */}
+
+                  <div className="v360-category-image-wrap">
+
+                    <img
+                      src={category.image}
+                      alt={category.title}
+                      loading="lazy"
+                    />
+
+
+                    <span className="v360-category-number">
+                      {category.number}
+                    </span>
+
+
+                    <span className="v360-category-arrow">
+                      <ArrowUpRight size={21} />
+                    </span>
+
+                  </div>
+
+
+
+                  {/* CATEGORY INFORMATION */}
+
+                  <div className="v360-category-content">
+
+
+                    <span className="v360-category-tag">
+                      {category.tag}
+                    </span>
+
+
+                    <h3>
+                      {category.title}
+                    </h3>
+
+
+                    <p>
+                      {category.description}
+                    </p>
+
+
+                    {/* EXPLORE BUTTON */}
+
+                    <span className="v360-category-cta">
+
+                      EXPLORE SERVICE
+
+                      <ArrowRight size={14} />
+
+                    </span>
+
+                  </div>
+
+                </Link>
+
+              </motion.article>
+
+            ))}
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      {/* ==================================
+          CONTACT CALL TO ACTION
+      ================================== */}
+
+      <section className="cta-band">
+
+        <div className="container cta-inner">
+
+
+          <div>
+
+            <h2>
+              Have a project taking shape?
+            </h2>
+
+
+            <p>
+              Tell us about your brief. We'll help you choose
+              the right presentation, visualisation or
+              model-making service.
+            </p>
+
+          </div>
+
+
+
+          <Link
+            to="/contact"
+            className="btn-dark"
+          >
+
+            LET'S TALK
+
+            <ArrowUpRight
+              size={15}
+              style={{
+                display: "inline",
+                verticalAlign: "middle",
+              }}
+            />
+
+          </Link>
+
+
+        </div>
+
+      </section>
+
+
+    </main>
+  );
 }
