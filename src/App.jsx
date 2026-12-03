@@ -19,7 +19,10 @@ import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
 import ProjectFlow from "./pages/ProjectFlow";
 
-// New Service Pages
+// Services Overview
+import Services from "./pages/Services";
+
+// Individual Service Pages
 import ArchitecturalPresentation from "./pages/ArchitecturalPresentation";
 import Rendering from "./pages/Rendering";
 import Models from "./pages/Models";
@@ -46,14 +49,23 @@ function AppLayout() {
 
       <Routes>
 
-        {/* Main Pages */}
+        {/* MAIN WEBSITE PAGES */}
+
         <Route path="/" element={<Home />} />
+
+        <Route path="/services" element={<Services />} />
+
         <Route path="/about" element={<About />} />
+
         <Route path="/projects" element={<Projects />} />
+
         <Route path="/contact" element={<Contact />} />
+
         <Route path="/project-flow" element={<ProjectFlow />} />
 
-        {/* New Service Pages */}
+
+        {/* INDIVIDUAL SERVICE PAGES */}
+
         <Route
           path="/architectural-presentation"
           element={<ArchitecturalPresentation />}
@@ -85,9 +97,11 @@ function AppLayout() {
 export default function App() {
   return (
     <BrowserRouter>
+
       <div className="site-shell">
         <AppLayout />
       </div>
+
     </BrowserRouter>
   );
 }

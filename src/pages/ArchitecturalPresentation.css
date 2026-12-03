@@ -1,0 +1,634 @@
+
+/* ==========================================
+   VERTEX 360 - ARCHITECTURAL PRESENTATION
+========================================== */
+
+.ap-page {
+  background: #101110;
+  color: #f4f2ed;
+  overflow: hidden;
+}
+
+.ap-container {
+  width: min(1430px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.ap-page * {
+  box-sizing: border-box;
+}
+
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.ap-hero {
+  background:
+    radial-gradient(
+      ellipse at 85% 35%,
+      rgba(216, 183, 95, 0.09),
+      transparent 45%
+    ),
+    #101110;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.ap-hero-content {
+  padding: 115px 0 90px;
+  max-width: 800px;
+}
+
+.ap-eyebrow,
+.ap-section-label {
+  display: inline-block;
+  color: #d8b75f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.ap-hero h1 {
+  margin: 25px 0;
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -3.5px;
+}
+
+.ap-hero h1 span,
+.ap-cta-content h2 span {
+  color: #d8b75f;
+}
+
+.ap-hero-content > p {
+  max-width: 620px;
+  color: #aaa9a3;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+.ap-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: #d8b75f;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: gap 0.3s ease;
+}
+
+.ap-hero-link:hover {
+  gap: 21px;
+}
+
+.ap-hero-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  color: #92918a;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+}
+
+
+/* ==========================================
+   INTRODUCTION
+========================================== */
+
+.ap-intro {
+  padding: 100px 0 110px;
+}
+
+.ap-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 50px;
+  margin-bottom: 48px;
+}
+
+.ap-section-heading h2,
+.ap-software-heading h2 {
+  margin: 16px 0 0;
+  font-size: clamp(34px, 4.5vw, 53px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.ap-section-heading > p {
+  max-width: 390px;
+  color: #aaa9a3;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+
+/* ==========================================
+   SERVICE GRID
+========================================== */
+
+.ap-service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ap-service-card {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  padding: 27px 25px 22px;
+  background: #191b19;
+  border: 1px solid rgba(255,255,255,0.09);
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ap-service-card:hover {
+  border-color: rgba(216,183,95,0.5);
+  transform: translateY(-5px);
+}
+
+.ap-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.ap-service-number {
+  color: #d8b75f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.ap-service-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d8b75f;
+  border: 1px solid rgba(216,183,95,0.3);
+}
+
+.ap-service-content {
+  flex: 1;
+}
+
+.ap-service-content h3 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.ap-service-content p {
+  margin: 0;
+  color: #aaa9a3;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.ap-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: #d8b75f;
+}
+
+.ap-card-bottom span {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+
+/* ==========================================
+   SOFTWARE SECTION
+========================================== */
+
+.ap-software-section {
+  padding: 70px 0 95px;
+}
+
+.ap-software-section .ap-container {
+  padding: 65px 55px;
+  background: #191b19;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.ap-software-heading {
+  max-width: 900px;
+  margin-bottom: 40px;
+}
+
+.ap-software-heading h2 {
+  margin-top: 22px;
+}
+
+.ap-software-heading > p {
+  max-width: 850px;
+  color: #aaa9a3;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 22px;
+}
+
+.ap-software-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 900px;
+}
+
+
+/* ==========================================
+   SOFTWARE CARDS
+========================================== */
+
+.ap-software-card {
+  min-height: 165px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 24px;
+  background: #111310;
+  border: 1px solid rgba(255,255,255,0.09);
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ap-software-card:hover {
+  border-color: rgba(216,183,95,0.5);
+  transform: translateY(-4px);
+}
+
+
+/* ==========================================
+   ADOBE LOGO ARTWORK
+========================================== */
+
+.ap-software-logo {
+  width: 76px;
+  height: 76px;
+  min-width: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.ap-software-logo span {
+  position: relative;
+  z-index: 1;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 37px;
+  font-weight: 700;
+  letter-spacing: -3px;
+}
+
+
+/* Illustrator */
+
+.ap-software-logo.adobe-illustrator {
+  background: linear-gradient(
+    145deg,
+    #30201b,
+    #1d1512
+  );
+  border-color: rgba(255, 126, 53, 0.45);
+}
+
+.adobe-illustrator span {
+  color: #ff9a56;
+}
+
+
+/* Photoshop */
+
+.ap-software-logo.adobe-photoshop {
+  background: linear-gradient(
+    145deg,
+    #092c4a,
+    #071b31
+  );
+  border-color: rgba(49, 168, 255, 0.45);
+}
+
+.adobe-photoshop span {
+  color: #36a9ff;
+}
+
+
+/* ==========================================
+   SOFTWARE INFORMATION
+========================================== */
+
+.ap-software-info {
+  min-width: 0;
+  padding-right: 15px;
+}
+
+.ap-software-purpose {
+  display: block;
+  color: #d8b75f;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+}
+
+.ap-software-info h3 {
+  margin: 0 0 8px;
+  color: #f4f2ed;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ap-software-info p {
+  margin: 0;
+  color: #aaa9a3;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.ap-software-arrow {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: #77766e;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ap-software-card:hover .ap-software-arrow {
+  color: #d8b75f;
+  transform: translate(3px, -3px);
+}
+
+
+/* ==========================================
+   SOFTWARE NOTE
+========================================== */
+
+.ap-software-note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 35px;
+}
+
+.ap-note-line {
+  width: 35px;
+  height: 1px;
+  background: #d8b75f;
+}
+
+.ap-software-note p {
+  margin: 0;
+  color: #999890;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+
+/* ==========================================
+   CTA SECTION
+========================================== */
+
+.ap-cta-section {
+  padding: 90px 0;
+  background: #d8b75f;
+  color: #151613;
+}
+
+.ap-cta-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.ap-cta-content .ap-section-label {
+  color: #55441c;
+}
+
+.ap-cta-content h2 {
+  margin: 18px 0;
+  font-size: clamp(36px, 5vw, 55px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.ap-cta-content h2 span {
+  color: #51421e;
+}
+
+.ap-cta-content p {
+  max-width: 480px;
+  color: rgba(21,22,19,0.75);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ap-cta-button {
+  min-width: 210px;
+  min-height: 55px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 0 22px;
+  background: #151613;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ap-cta-button:hover {
+  background: #292b26;
+  transform: translateY(-3px);
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+  .ap-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ap-software-section .ap-container {
+    padding: 45px 30px;
+  }
+
+  .ap-software-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+  .ap-container {
+    width: calc(100% - 36px);
+  }
+
+  .ap-hero-content {
+    padding: 80px 0 60px;
+  }
+
+  .ap-hero h1 {
+    font-size: 47px;
+    letter-spacing: -2.5px;
+  }
+
+  .ap-hero-content > p {
+    font-size: 13px;
+  }
+
+  .ap-hero-footer {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    font-size: 8px;
+  }
+
+  .ap-intro {
+    padding: 70px 0;
+  }
+
+  .ap-section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .ap-section-heading h2,
+  .ap-software-heading h2 {
+    font-size: 36px;
+  }
+
+  .ap-service-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .ap-service-card {
+    min-height: 225px;
+  }
+
+  .ap-software-section {
+    padding: 20px 0 70px;
+  }
+
+  .ap-software-section .ap-container {
+    padding: 35px 18px;
+  }
+
+  .ap-software-heading > p {
+    font-size: 12px;
+  }
+
+  .ap-software-card {
+    min-height: 145px;
+    gap: 15px;
+    padding: 18px 14px;
+  }
+
+  .ap-software-logo {
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+  }
+
+  .ap-software-logo span {
+    font-size: 31px;
+  }
+
+  .ap-software-info h3 {
+    font-size: 15px;
+  }
+
+  .ap-software-info p {
+    font-size: 11px;
+  }
+
+  .ap-software-purpose {
+    font-size: 7px;
+  }
+
+  .ap-cta-section {
+    padding: 65px 0;
+  }
+
+  .ap-cta-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ap-cta-content h2 {
+    font-size: 39px;
+  }
+
+  .ap-cta-button {
+    width: 100%;
+  }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+  .ap-software-card {
+    gap: 11px;
+    padding: 14px 10px;
+  }
+
+  .ap-software-logo {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+  }
+
+  .ap-software-info h3 {
+    font-size: 14px;
+  }
+
+}
